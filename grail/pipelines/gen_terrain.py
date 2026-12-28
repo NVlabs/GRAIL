@@ -92,7 +92,10 @@ def _box_mesh(cx, cy, cz, sx, sy, sz):
 
 
 def _wedge_mesh(x_off, length, width, h0, h1):
-    """Return (verts, tris) for a wedge from h0 to h1 along x, extruded along y."""
+    """Return (verts, tris) for a wedge from h0 to h1 along x, extruded along y.
+
+    Triangles are wound counter-clockwise seen from outside, like the quads of _box_mesh.
+    """
     hw = width / 2.0
     v = [
         (x_off, -hw, 0.0),
@@ -105,16 +108,16 @@ def _wedge_mesh(x_off, length, width, h0, h1):
         (x_off + length, hw, h1),
     ]
     tris = [
-        (0, 1, 3),
-        (0, 3, 2),  # bottom
+        (0, 3, 1),
+        (0, 2, 3),  # bottom
         (4, 5, 7),
         (4, 7, 6),  # top
         (0, 1, 5),
         (0, 5, 4),  # side y-
-        (2, 3, 7),
-        (2, 7, 6),  # side y+
-        (0, 2, 6),
-        (0, 6, 4),  # side x=0
+        (2, 7, 3),
+        (2, 6, 7),  # side y+
+        (0, 6, 2),
+        (0, 4, 6),  # side x=0
         (1, 3, 7),
         (1, 7, 5),  # side x=length
     ]
