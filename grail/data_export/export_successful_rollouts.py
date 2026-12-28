@@ -537,7 +537,10 @@ def export_motions(
             table_pos = trajectory["table_pos_w"]
             table_quat = trajectory["table_quat_w"]
             meta_data["table_pos"] = table_pos[0].astype(np.float64)
-            meta_data["table_quat"] = quat_wxyz_to_xyzw(table_quat[0:1])[0].astype(np.float64)
+            # table_quat is wxyz end-to-end, like the object quaternion above: the tracking
+            # env writes meta["table_quat"] to the simulator unchanged and the recorder reads
+            # table.data.root_quat_w back, so pass it through without permutation.
+            meta_data["table_quat"] = np.asarray(table_quat[0], dtype=np.float64)
         if meta_data:
             meta_out = os.path.join(output_dir, "meta", f"{motion_key}.pkl")
             joblib.dump(meta_data, meta_out)
